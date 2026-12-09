@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "io.github.angalonzo.grandpalauncher"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // permission_handler needs 37; targetSdk stays on Flutter's default
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
