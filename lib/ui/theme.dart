@@ -46,6 +46,8 @@ ThemeData darkTheme = baseDarkTheme.copyWith(
 class TextStyles {
   static const cardTitle = TextStyle(fontSize: 30);
   static const listTitle = TextStyle(fontSize: 30);
+  static const favTitle = TextStyle(fontSize: 28, fontWeight: FontWeight.w600);
+  static const favSubtitle = TextStyle(fontSize: 20);
   static const headerTime = TextStyle(fontSize: 40);
   static const headerDate = TextStyle(color: Colors.white, fontSize: 30);
   static const infoMessage = TextStyle(fontSize: 25);

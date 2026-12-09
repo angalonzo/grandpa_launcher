@@ -10,7 +10,10 @@ class Item {
   final String name;
   final Uint8List? icon;
 
-  const Item(this.id, this.name, this.icon);
+  /// What the app is for, as an [AppKind] key (only for apps).
+  final String? kind;
+
+  const Item(this.id, this.name, this.icon, {this.kind});
 
   @override
   // ignore: type_annotate_public_apis, avoid_renaming_method_parameters

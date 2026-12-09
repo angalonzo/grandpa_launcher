@@ -43,6 +43,19 @@ class NativeMethods {
     platformCore.invokeMethod('setDefaultLauncher');
   }
 
+  /// Which app fills each role on this phone, for example
+  /// `{'phone': 'com.google.android.dialer', 'camera': '…'}`.
+  Future<Map<String, String>> getAppRoles() async {
+    try {
+      final roles = await platformCore.invokeMapMethod<String, String>(
+        'getAppRoles',
+      );
+      return roles ?? {};
+    } on MissingPluginException {
+      return {};
+    }
+  }
+
   /// Emits the package name of every app that is installed, removed or updated.
   Stream<String?> appChanges() => const EventChannel(
     channelAppChanges,

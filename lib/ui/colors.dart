@@ -19,3 +19,4 @@ const youBlackDim = Color(0xFF1f1f1f);
 
 /* Common */
 const elderGrey = Color(0xFFAAAAAA);
+const sosRed = Color(0xFFD32F2F);

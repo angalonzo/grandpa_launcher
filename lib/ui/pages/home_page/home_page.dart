@@ -8,6 +8,7 @@ import '../../../ui/pages/home_page/apps_tab.dart';
 import '../../../ui/pages/home_page/contacts_tab.dart';
 import '../../../ui/pages/home_page/edit_dialog.dart';
 import '../../../ui/theme.dart';
+import '../sos/sos_button.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -35,6 +36,8 @@ class HomePage extends StatelessWidget {
         child: Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
+            leading: const SosButton(),
+            leadingWidth: 96,
             actions: <Widget>[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),

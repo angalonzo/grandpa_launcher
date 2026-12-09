@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'generated/l10n.dart';
 import 'providers/app_provider.dart';
 import 'providers/contact_provider.dart';
+import 'providers/settings_provider.dart';
 import 'ui/pages/home_page/home_page.dart';
 import 'ui/router.dart';
 import 'ui/theme.dart';
@@ -44,6 +45,9 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider<AppProvider>(
           create: (_) => AppProvider(AppRepository()),
+        ),
+        ChangeNotifierProvider<SettingsProvider>(
+          create: (_) => SettingsProvider(),
         ),
         ChangeNotifierProvider<ContactProvider>(
           create: (_) => ContactProvider(ContactRepository()),
