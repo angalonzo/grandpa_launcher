@@ -23,7 +23,10 @@ class AppProvider extends ChangeNotifier {
 
   AppProvider(this._repository) {
     _loadApps();
-    _appChanges = NativeMethods().appChanges().listen((_) => _loadApps());
+    _appChanges = NativeMethods().appChanges().listen((_) {
+      _repository.clearCache();
+      _loadApps();
+    });
     _refreshTimer = Timer.periodic(
       const Duration(minutes: 15),
       (timer) => _loadApps(),

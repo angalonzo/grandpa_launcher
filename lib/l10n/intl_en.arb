@@ -13,7 +13,7 @@
     "msgNoContactsPermission": "To add favourite contacts to this screen, allow this app access to your contacts.",
     "msgNoPhonePermission": "To make calling easier, allow this app to start phone calls for you.",
     "msgNotDefaultLauncher": "Open apps and contacts faster by making Grandpa Launcher the home app.",
-    "dlgCall" : "Call",
+    "dlgCall": "Call",
     "dlgEditTitle": "Edit Favourites",
     "dlgCancel": "Cancel",
     "dlgOpenSettings": "Open Settings",
@@ -22,5 +22,65 @@
     "dlgAppsReload": "Reload App List",
     "dlgContactsAddRemove": "Add/Remove Contacts",
     "dlgContactsReorder": "Reorder Contacts",
-    "dlgContactsReload": "Reload Contacts"
+    "dlgContactsReload": "Reload Contacts",
+    "dlgSettings": "Settings",
+    "settingsTitle": "Settings",
+    "settingsEmergencyContact": "Emergency contact (SOS)",
+    "settingsNoEmergencyContact": "Not chosen",
+    "settingsEmergencyContactHint": "Tap to choose who to call",
+    "settingsRemoveEmergencyContact": "Remove emergency contact",
+    "settingsChooseEmergencyContact": "Choose SOS contact",
+    "settingsFavLayout": "Show favourites as",
+    "settingsLayoutList": "List",
+    "settingsLayoutListHint": "Big icon, name and what it is for",
+    "settingsLayoutGrid": "Grid",
+    "settingsLayoutGridHint": "Two big tiles per row",
+    "sosTitle": "Ask for help?",
+    "sosMessage": "This will call {name}.",
+    "sosCall": "Call {name}",
+    "sosNoContactTitle": "No SOS contact yet",
+    "sosNoContactMessage": "Choose who to call when the SOS button is pressed.",
+    "sosChooseContact": "Choose contact",
+    "descPhone": "Make and answer calls",
+    "descMessages": "Text messages",
+    "descCamera": "Take photos and videos",
+    "descGallery": "See your photos",
+    "descContacts": "Your phone book",
+    "descBrowser": "Search the internet",
+    "descCalendar": "Appointments and dates",
+    "descEmail": "Email",
+    "descMaps": "Maps and directions",
+    "descMusic": "Listen to music",
+    "descCalculator": "Do sums",
+    "descFiles": "Your documents and files",
+    "descClock": "Alarms and time",
+    "descSettings": "Phone settings",
+    "descWhatsapp": "Messages and video calls",
+    "descVideoCall": "Video calls",
+    "descYoutube": "Watch videos",
+    "descFacebook": "News from family and friends",
+    "descInstagram": "Photos from family and friends",
+    "descTiktok": "Short videos",
+    "descStore": "Download apps",
+    "descGame": "Game",
+    "descAudio": "Music and audio",
+    "descVideo": "Films and videos",
+    "descImage": "Photos and pictures",
+    "descSocial": "Social media",
+    "descNews": "News",
+    "descProductivity": "Tools",
+    "@sosMessage": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "@sosCall": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    }
 }

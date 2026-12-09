@@ -43,7 +43,7 @@ class AppsTab extends StatelessWidget {
                   appProvider.favApps.isNotEmpty &&
                   !appProvider.canSetDefaultLauncher) ...[
                 // Show Favourite Apps
-                FavGridView(appProvider.favApps, launchApp),
+                FavItemsView(appProvider.favApps, launchApp),
               ] else if (appProvider.isFavListLoaded &&
                   appProvider.favApps.isNotEmpty &&
                   appProvider.canSetDefaultLauncher) ...[
@@ -56,7 +56,7 @@ class AppsTab extends StatelessWidget {
                       Icons.home,
                       setDefaultLauncher),
                 ),
-                FavGridView(appProvider.favApps, launchApp)
+                FavItemsView(appProvider.favApps, launchApp)
               ] else if (appProvider.isFavListLoaded &&
                   appProvider.favApps.isEmpty) ...[
                 // Show Add Favourites Prompt
