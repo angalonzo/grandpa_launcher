@@ -1,8 +1,10 @@
-# Elder Launcher
+# Grandpa Launcher
 
-Elder Launcher is a launcher designed for seniors focused on simplicity and legibility.
+Grandpa Launcher es un launcher de Android sencillo y legible para abuelos, tías y cualquier persona que quiera un teléfono fácil de usar.
 
-Elder Launcher supports pinning favorite apps and contacts to the homescreen for quick access.
+Está basado en [Elder Launcher](https://github.com/itsarjunsinh/elder_launcher) de Arjunsinh Jadeja (licencia MIT), actualizado a Flutter 3 y Android 16.
+
+Permite fijar en la pantalla de inicio las apps y los contactos favoritos para abrirlos o llamarles con un toque.
 
 <span>
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" height="350" alt="Homescreen with favourite apps">
@@ -10,22 +12,18 @@ Elder Launcher supports pinning favorite apps and contacts to the homescreen for
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" height="350" alt="App Drawer">
 </span>
 
-## Install
+## Instalar
 
-<a href="https://play.google.com/store/apps/details?id=xyz.arjunsinh.elderlauncher"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="70"></a> <a href="https://apt.izzysoft.de/fdroid/index/apk/xyz.arjunsinh.elderlauncher"><img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" height="70"></a>
+Cada cambio en GitHub compila un APK en GitHub Actions. Ábrelo en la pestaña **Actions**, entra a la última ejecución correcta y descarga el artefacto `grandpa-launcher-apk`. Después instálalo en el teléfono y elige Grandpa Launcher como app de inicio.
 
-Also available from [GitHub Releases](https://github.com/itsarjunsinh/elder_launcher/releases)
+## Tecnología
 
-## Tech
+Hecho con [Flutter](https://flutter.dev). Usa estos paquetes:
 
-Elder Launcher is developed using [Flutter](flutter.dev).
+* [flutter_contacts](https://pub.dev/packages/flutter_contacts) para leer los contactos
+* [installed_apps](https://pub.dev/packages/installed_apps) para listar y abrir las apps
 
-The app relies heavily on the following open source Flutter packages:
-
-* [contact_service](https://pub.dev/packages/contacts_service) - For accessing contacts
-* [device_apps](https://pub.dev/packages/device_apps) - For accessing apps
-
-> Install __Flutter Intl plugin__ ([VS Code](https://marketplace.visualstudio.com/items?itemName=localizely.flutter-intl), [InteliJ](https://plugins.jetbrains.com/plugin/13666-flutter-intl)) for generating localisation files. Your IDE might show errors and warnings if this is not installed.
+Las traducciones están en `lib/l10n/*.arb` y se generan con el plugin **Flutter Intl** ([VS Code](https://marketplace.visualstudio.com/items?itemName=localizely.flutter-intl), [IntelliJ](https://plugins.jetbrains.com/plugin/13666-flutter-intl)). Si el idioma del teléfono no está traducido, la app usa español.
 
 ## More Screenshots
 <span>
@@ -44,6 +42,6 @@ Can be enabled from system settings
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/9.png" height="350" alt="Dark Mode: App Drawer">
 </span>
 
-## License
+## Licencia
 
-This project is licensed under the [MIT License](LICENSE.md). 
+Este proyecto usa la [licencia MIT](LICENSE). El código original es © 2020 Arjunsinh Shridevsinh Jadeja.

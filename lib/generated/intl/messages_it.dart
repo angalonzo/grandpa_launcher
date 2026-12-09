@@ -61,6 +61,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "msgNoPhonePermission": MessageLookupByLibrary.simpleMessage(
             "Abilita l\'app a fare chiamate."),
         "msgNotDefaultLauncher": MessageLookupByLibrary.simpleMessage(
-            "Apri app e contatti più velocemente, impostando Elder Launcher come Home-App.")
+            "Apri app e contatti più velocemente, impostando Grandpa Launcher come Home-App.")
       };
 }

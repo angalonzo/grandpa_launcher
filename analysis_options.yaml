@@ -1,7 +1,10 @@
 include: package:flutter_lints/flutter.yaml
 
 analyzer:
-  exclude: [lib/generated/**]
+  exclude:
+    - lib/generated/**
+    - build/**
+    - android/**
 
 linter:
   rules:

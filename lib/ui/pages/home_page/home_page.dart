@@ -28,12 +28,12 @@ class HomePage extends StatelessWidget {
       EditDialog(context, editMode);
     }
 
-    return WillPopScope(
-      onWillPop: () => Future.value(false),
+    return PopScope(
+      canPop: false,
       child: ChangeNotifierProvider(
         create: (_) => DateTimeProvider(),
         child: Scaffold(
-          backgroundColor: Theme.of(context).backgroundColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
             actions: <Widget>[
               Padding(
@@ -41,9 +41,7 @@ class HomePage extends StatelessWidget {
                 child: IconButton(
                   icon: const Icon(Icons.edit),
                   onPressed: () {
-                    if (DefaultTabController.of(context) != null) {
-                      openEditDialog(DefaultTabController.of(context)!.index);
-                    }
+                    openEditDialog(DefaultTabController.of(context).index);
                   },
                 ),
               ),
@@ -68,50 +66,52 @@ class HomePage extends StatelessWidget {
                       style: TextStyles.headerDate,
                     ),
                   ),
-                  TabBar(tabs: [
-                    Tab(
-                      child: Center(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            const Padding(
-                              padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
-                              child: Icon(Icons.apps),
-                            ),
-                            Flexible(
-                              child: AutoSizeText(
-                                S.of(context).Apps,
-                                group: _appBarTextSizeGroup,
-                                maxLines: 1,
-                                style: const TextStyle(fontSize: 50),
+                  TabBar(
+                    tabs: [
+                      Tab(
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              const Padding(
+                                padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
+                                child: Icon(Icons.apps),
                               ),
-                            ),
-                          ],
+                              Flexible(
+                                child: AutoSizeText(
+                                  S.of(context).Apps,
+                                  group: _appBarTextSizeGroup,
+                                  maxLines: 1,
+                                  style: const TextStyle(fontSize: 50),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    Tab(
-                      child: Center(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            const Padding(
-                              padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
-                              child: Icon(Icons.contacts),
-                            ),
-                            Flexible(
-                              child: AutoSizeText(
-                                S.of(context).Contacts,
-                                group: _appBarTextSizeGroup,
-                                maxLines: 1,
-                                style: const TextStyle(fontSize: 50),
+                      Tab(
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: <Widget>[
+                              const Padding(
+                                padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
+                                child: Icon(Icons.contacts),
                               ),
-                            )
-                          ],
+                              Flexible(
+                                child: AutoSizeText(
+                                  S.of(context).Contacts,
+                                  group: _appBarTextSizeGroup,
+                                  maxLines: 1,
+                                  style: const TextStyle(fontSize: 50),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ]),
+                    ],
+                  ),
                 ],
               ),
             ),

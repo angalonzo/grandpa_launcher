@@ -5,12 +5,12 @@ import 'buttons.dart';
 
 class ElderPageScaffold extends StatelessWidget {
   /// Creates a Scaffold with a styled title and large back button.
-  const ElderPageScaffold(
-      {required this.title,
-      required this.body,
-      this.floatingActionButton,
-      Key? key})
-      : super(key: key);
+  const ElderPageScaffold({
+    required this.title,
+    required this.body,
+    this.floatingActionButton,
+    Key? key,
+  }) : super(key: key);
 
   final Widget body;
   final String title;
@@ -24,10 +24,7 @@ class ElderPageScaffold extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          title,
-          style: TextStyles.headerDate,
-        ),
+        title: Text(title, style: TextStyles.headerDate),
         automaticallyImplyLeading: false,
         centerTitle: true,
         elevation: 0,
@@ -41,7 +38,7 @@ class ElderPageScaffold extends StatelessWidget {
                 topRight: Radius.circular(20),
               ),
               child: Container(
-                color: Theme.of(context).backgroundColor,
+                color: Theme.of(context).scaffoldBackgroundColor,
                 child: body,
               ),
             ),

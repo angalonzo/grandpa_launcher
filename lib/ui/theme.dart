@@ -4,17 +4,16 @@ import 'colors.dart';
 
 /* Light Themes */
 ThemeData baseLightTheme = ThemeData.from(
-    colorScheme: const ColorScheme.light(
-      background: youCard,
-      secondary: youBlue,
-      surface: elderBlueGrey,
-    ),
-    textTheme: Typography.blackMountainView);
+  useMaterial3: false,
+  colorScheme: const ColorScheme.light(
+    secondary: youBlue,
+    surface: elderBlueGrey,
+  ),
+  textTheme: Typography.blackMountainView,
+).copyWith(scaffoldBackgroundColor: youCard);
 
 ThemeData tealTheme = baseLightTheme.copyWith(
-  colorScheme: baseLightTheme.colorScheme.copyWith(
-    primary: elderTeal,
-  ),
+  colorScheme: baseLightTheme.colorScheme.copyWith(primary: elderTeal),
   floatingActionButtonTheme: const FloatingActionButtonThemeData(
     backgroundColor: youPeach,
   ),
@@ -24,19 +23,18 @@ ThemeData tealTheme = baseLightTheme.copyWith(
 
 /* Dark Themes */
 ThemeData baseDarkTheme = ThemeData.from(
-    colorScheme: const ColorScheme.dark(
-      background: youBlackDim,
-      primary: youBlack,
-      secondary: youBlue,
-      surface: elderDarkGrey,
-    ),
-    textTheme: Typography.whiteMountainView);
+  useMaterial3: false,
+  colorScheme: const ColorScheme.dark(
+    primary: youBlack,
+    secondary: youBlue,
+    surface: elderDarkGrey,
+  ),
+  textTheme: Typography.whiteMountainView,
+).copyWith(scaffoldBackgroundColor: youBlackDim);
 
 ThemeData darkTheme = baseDarkTheme.copyWith(
-  appBarTheme: const AppBarTheme(color: youBlack),
-  cupertinoOverrideTheme: const CupertinoThemeData(
-    primaryColor: elderWhite,
-  ),
+  appBarTheme: const AppBarTheme(backgroundColor: youBlack),
+  cupertinoOverrideTheme: const CupertinoThemeData(primaryColor: elderWhite),
   dividerTheme: const DividerThemeData(color: elderDarkGreySecondary),
   floatingActionButtonTheme: const FloatingActionButtonThemeData(
     backgroundColor: youPeach,
@@ -52,8 +50,11 @@ class TextStyles {
   static const headerDate = TextStyle(color: Colors.white, fontSize: 30);
   static const infoMessage = TextStyle(fontSize: 25);
   static const actionButtonLabel = TextStyle(color: Colors.white, fontSize: 30);
-  static const primaryButtonLabel =
-      TextStyle(color: Colors.white, fontSize: 50, height: 1);
+  static const primaryButtonLabel = TextStyle(
+    color: Colors.white,
+    fontSize: 50,
+    height: 1,
+  );
   static const dialogTitle = TextStyle(fontSize: 25);
   static const dialogSubtitle = TextStyle(fontSize: 24);
   static const dialogAction = TextStyle(

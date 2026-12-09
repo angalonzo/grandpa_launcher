@@ -62,6 +62,6 @@ class MessageLookup extends MessageLookupByLibrary {
         "msgNoPhonePermission": MessageLookupByLibrary.simpleMessage(
             "Om het bellen te vergemakkelijken, kunt u deze app telefoongesprekken voor u laten starten."),
         "msgNotDefaultLauncher": MessageLookupByLibrary.simpleMessage(
-            "Open apps en contacten sneller door van Elder Launcher de thuis-app te maken.")
+            "Open apps en contacten sneller door van Grandpa Launcher de thuis-app te maken.")
       };
 }

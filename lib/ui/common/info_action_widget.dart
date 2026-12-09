@@ -10,25 +10,28 @@ class InfoActionWidget extends StatelessWidget {
   final VoidFunction buttonOnClickAction;
 
   const InfoActionWidget(
-      this.message, this.buttonLabel, this.buttonIcon, this.buttonOnClickAction,
-      {Key? key})
-      : super(key: key);
+    this.message,
+    this.buttonLabel,
+    this.buttonIcon,
+    this.buttonOnClickAction, {
+    Key? key,
+  }) : super(key: key);
 
-  const InfoActionWidget.add(
-      {required this.message,
-      required this.buttonLabel,
-      required this.buttonOnClickAction,
-      Key? key})
-      : buttonIcon = Icons.add,
-        super(key: key);
+  const InfoActionWidget.add({
+    required this.message,
+    required this.buttonLabel,
+    required this.buttonOnClickAction,
+    Key? key,
+  }) : buttonIcon = Icons.add,
+       super(key: key);
 
-  const InfoActionWidget.close(
-      {required this.message,
-      required this.buttonLabel,
-      required this.buttonOnClickAction,
-      Key? key})
-      : buttonIcon = Icons.close,
-        super(key: key);
+  const InfoActionWidget.close({
+    required this.message,
+    required this.buttonLabel,
+    required this.buttonOnClickAction,
+    Key? key,
+  }) : buttonIcon = Icons.close,
+       super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -47,33 +50,30 @@ class InfoActionWidget extends StatelessWidget {
               ),
             ),
             ElevatedButton(
-                onPressed: buttonOnClickAction,
-                style: ElevatedButton.styleFrom(
-                  primary: Theme.of(context).primaryColor,
+              onPressed: buttonOnClickAction,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).primaryColor,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: Icon(buttonIcon, color: Colors.white, size: 35),
+                    ),
+                    Flexible(
+                      child: AutoSizeText(
+                        buttonLabel,
+                        style: TextStyles.actionButtonLabel,
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  ],
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8.0),
-                        child: Icon(
-                          buttonIcon,
-                          color: Colors.white,
-                          size: 35,
-                        ),
-                      ),
-                      Flexible(
-                        child: AutoSizeText(
-                          buttonLabel,
-                          style: TextStyles.actionButtonLabel,
-                          textAlign: TextAlign.start,
-                        ),
-                      ),
-                    ],
-                  ),
-                ))
+              ),
+            ),
           ],
         ),
       ),

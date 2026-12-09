@@ -1,5 +1,5 @@
-import 'package:elder_launcher/data_sources/app_repository.dart';
-import 'package:elder_launcher/data_sources/contact_repository.dart';
+import 'package:grandpa_launcher/data_sources/app_repository.dart';
+import 'package:grandpa_launcher/data_sources/contact_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +10,30 @@ import 'ui/pages/home_page/home_page.dart';
 import 'ui/router.dart';
 import 'ui/theme.dart';
 
-void main() => {runApp(const MyApp())};
+void main() => runApp(const MyApp());
+
+/// Spanish is used when none of the phone's languages is translated.
+const fallbackLocale = Locale('es');
+
+/// Picks the first of the phone's languages that the app is translated to,
+/// matching by language only (Spanish from Mexico uses the Spanish text).
+Locale resolveLocale(List<Locale>? deviceLocales, Iterable<Locale> supported) {
+  for (final deviceLocale in deviceLocales ?? const <Locale>[]) {
+    for (final locale in supported) {
+      if (locale.languageCode == deviceLocale.languageCode &&
+          locale.countryCode == deviceLocale.countryCode) {
+        return locale;
+      }
+    }
+    for (final locale in supported) {
+      if (locale.languageCode == deviceLocale.languageCode &&
+          (locale.countryCode == null || locale.countryCode!.isEmpty)) {
+        return locale;
+      }
+    }
+  }
+  return fallbackLocale;
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -20,12 +43,14 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<AppProvider>(
-            create: (_) => AppProvider(AppRepository())),
+          create: (_) => AppProvider(AppRepository()),
+        ),
         ChangeNotifierProvider<ContactProvider>(
-            create: (_) => ContactProvider(ContactRepository())),
+          create: (_) => ContactProvider(ContactRepository()),
+        ),
       ],
       child: MaterialApp(
-        title: 'Elder Launcher',
+        title: 'Grandpa Launcher',
         home: const DefaultTabController(length: 2, child: HomePage()),
         onGenerateRoute: generateRoute,
         localizationsDelegates: const [
@@ -35,6 +60,7 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
         ],
         supportedLocales: S.delegate.supportedLocales,
+        localeListResolutionCallback: resolveLocale,
         theme: tealTheme,
         darkTheme: darkTheme,
       ),
