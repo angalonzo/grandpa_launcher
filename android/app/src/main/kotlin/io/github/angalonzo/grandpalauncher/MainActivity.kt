@@ -1,22 +1,25 @@
-package xyz.arjunsinh.elderlauncher
+package io.github.angalonzo.grandpalauncher
 
 import android.app.role.RoleManager
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.ContactsContract
-import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
-import io.flutter.plugins.GeneratedPluginRegistrant
 
 class MainActivity : FlutterActivity() {
 
-    override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
-        GeneratedPluginRegistrant.registerWith(flutterEngine)
+    private var appChangesReceiver: BroadcastReceiver? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONTACTS).setMethodCallHandler { call, result ->
             when (call.method) {
@@ -38,10 +41,21 @@ class MainActivity : FlutterActivity() {
             }
         }
 
+        EventChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_APP_CHANGES).setStreamHandler(
+            object : EventChannel.StreamHandler {
+                override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
+                    listenToAppChanges(events)
+                }
+
+                override fun onCancel(arguments: Any?) {
+                    stopListeningToAppChanges()
+                }
+            }
+        )
+
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CORE).setMethodCallHandler { call, result ->
             when (call.method) {
                 "canSetDefaultLauncher" -> result.success(canSetDefaultLauncher())
-                "getDeprecatedFavAppIds" -> result.success(getDeprecatedFavAppIds())
                 "setDefaultLauncher" -> setDefaultLauncher()
                 else -> result.notImplemented()
             }
@@ -68,7 +82,7 @@ class MainActivity : FlutterActivity() {
 
     private fun openDialerWithNumber(number: String) {
         val intent = Intent(Intent.ACTION_DIAL)
-        intent.data = Uri.parse("tel:$number")
+        intent.data = Uri.fromParts("tel", number, null)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         if (intent != null) {
             startActivity(intent)
@@ -77,10 +91,46 @@ class MainActivity : FlutterActivity() {
 
     private fun startPhoneCall(number: String) {
         val intent = Intent(Intent.ACTION_CALL)
-        intent.data = Uri.parse("tel:$number")
+        intent.data = Uri.fromParts("tel", number, null)
         if (intent != null) {
             startActivity(intent)
         }
+    }
+
+    /*
+    ** App changes (installed, removed or updated apps)
+    */
+
+    private fun listenToAppChanges(events: EventChannel.EventSink) {
+        stopListeningToAppChanges()
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                events.success(intent?.data?.schemeSpecificPart)
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addAction(Intent.ACTION_PACKAGE_REPLACED)
+            addDataScheme("package")
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(receiver, filter)
+        }
+        appChangesReceiver = receiver
+    }
+
+    private fun stopListeningToAppChanges() {
+        appChangesReceiver?.let { unregisterReceiver(it) }
+        appChangesReceiver = null
+    }
+
+    override fun onDestroy() {
+        stopListeningToAppChanges()
+        super.onDestroy()
     }
 
     /*
@@ -98,11 +148,6 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun getDeprecatedFavAppIds(): List<String> {
-        val sharedPrefs = applicationContext.getSharedPreferences("key_apps", Context.MODE_PRIVATE)
-        var deprecatedFavAppIds = sharedPrefs.getStringSet("key_favorites", emptySet<String>())
-        return deprecatedFavAppIds!!.toList()
-    }
 
     private fun setDefaultLauncher() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -119,7 +164,9 @@ class MainActivity : FlutterActivity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == DEFAULT_LAUNCHER_INTENT_REQUEST_CODE) {
             if (resultCode != RESULT_OK) {
-                MethodChannel(flutterEngine?.dartExecutor?.binaryMessenger, CHANNEL_CORE)?.invokeMethod("setDefaultLauncherFailure", null)
+                flutterEngine?.dartExecutor?.binaryMessenger?.let {
+                    MethodChannel(it, CHANNEL_CORE).invokeMethod("setDefaultLauncherFailure", null)
+                }
             }
         }
     }

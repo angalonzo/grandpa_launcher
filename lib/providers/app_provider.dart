@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:collection';
-import 'package:device_apps/device_apps.dart';
+import 'package:installed_apps/installed_apps.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../constants/channels.dart';
-import '../constants/keys.dart';
 import '../data_sources/app_repository.dart';
 import '../models/item.dart';
 import '../utils/native_methods.dart';
-import '../utils/shared_prefs.dart';
 
 class AppProvider extends ChangeNotifier {
   bool _isAppListLoaded = false;
@@ -18,18 +16,18 @@ class AppProvider extends ChangeNotifier {
   List<Item> _allApps = [];
   List<Item> _favApps = [];
 
-  final _appEvent = DeviceApps.listenToAppsChanges();
+  late final StreamSubscription<String?> _appChanges;
   final _methodChannel = const MethodChannel(channelCore);
   final AppRepository _repository;
   late final Timer _refreshTimer;
 
   AppProvider(this._repository) {
     _loadApps();
-    _appEvent.listen((event) {
-      _loadApps();
-    });
-    _refreshTimer =
-        Timer.periodic(const Duration(minutes: 15), (timer) => _loadApps());
+    _appChanges = NativeMethods().appChanges().listen((_) => _loadApps());
+    _refreshTimer = Timer.periodic(
+      const Duration(minutes: 15),
+      (timer) => _loadApps(),
+    );
     _checkCanSetDefaultLauncher();
     _methodChannel.setMethodCallHandler(_failedSettingDefaultLauncher);
   }
@@ -42,18 +40,13 @@ class AppProvider extends ChangeNotifier {
 
   @override
   void dispose() {
-    _appEvent.listen((event) {}).cancel();
+    _appChanges.cancel();
     _refreshTimer.cancel();
     super.dispose();
   }
 
   Future<void> _loadApps() async {
-    _loadAllItems();
-    _loadFavItems();
-    var isFirstRun = await SharedPrefs().getBool(keyIsFirstRun, true);
-    if (isFirstRun) {
-      _restoreFavAppsFromDeprecatedList();
-    }
+    await Future.wait([_loadAllItems(), _loadFavItems()]);
   }
 
   Future<void> _loadAllItems() async {
@@ -74,17 +67,8 @@ class AppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Restore favourite apps saved with different key in builds prior to v1.0
-  Future<void> _restoreFavAppsFromDeprecatedList() async {
-    var deprecatedFavAppIds = await NativeMethods().getDeprecatedPrefsList();
-    if (deprecatedFavAppIds.isNotEmpty) {
-      saveFavApps(deprecatedFavAppIds);
-    }
-    SharedPrefs().setBool(keyIsFirstRun, false);
-  }
-
   void launchApp(String packageName) {
-    DeviceApps.openApp(packageName);
+    InstalledApps.startApp(packageName);
   }
 
   void reloadLists() {

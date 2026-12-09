@@ -14,20 +14,20 @@ Future CallDialog(BuildContext context, Item contact) {
       title: Text(
         contact.name,
         style: TextStyles.dialogTitle.copyWith(
-          color: Theme.of(context).colorScheme.onBackground,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
       message: Text(
         contact.id,
         style: TextStyles.dialogSubtitle.copyWith(
-          color: Theme.of(context).colorScheme.onBackground,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
       actions: [
         CupertinoActionSheetAction(
           onPressed: () => {
             Navigator.pop(context),
-            context.read<ContactProvider>().callPhoneNumber(contact.id)
+            context.read<ContactProvider>().callPhoneNumber(contact.id),
           },
           isDefaultAction: true,
           child: Padding(
@@ -37,16 +37,9 @@ Future CallDialog(BuildContext context, Item contact) {
               children: <Widget>[
                 const Padding(
                   padding: EdgeInsets.fromLTRB(0, 0, 4, 0),
-                  child: Icon(
-                    Icons.call,
-                    color: Colors.green,
-                    size: 30,
-                  ),
+                  child: Icon(Icons.call, color: Colors.green, size: 30),
                 ),
-                Text(
-                  S.of(context).dlgCall,
-                  style: TextStyles.dialogActionMain,
-                ),
+                Text(S.of(context).dlgCall, style: TextStyles.dialogActionMain),
               ],
             ),
           ),
@@ -56,9 +49,7 @@ Future CallDialog(BuildContext context, Item contact) {
         onPressed: () => {Navigator.pop(context)},
         child: Padding(
           padding: const EdgeInsets.all(4.0),
-          child: Text(
-            S.of(context).dlgCancel,
-          ),
+          child: Text(S.of(context).dlgCancel),
         ),
       ),
     ),

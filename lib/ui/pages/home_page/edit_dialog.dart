@@ -16,14 +16,14 @@ Future EditDialog(BuildContext context, EditMode editMode) {
       title: Text(
         S.of(context).dlgEditTitle,
         style: TextStyles.dialogTitle.copyWith(
-          color: Theme.of(context).colorScheme.onBackground,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
       actions: [
         CupertinoActionSheetAction(
           onPressed: () => {
             Navigator.pop(context),
-            Navigator.pushNamed(context, editPageRoute, arguments: editMode)
+            Navigator.pushNamed(context, editPageRoute, arguments: editMode),
           },
           child: Padding(
             padding: const EdgeInsets.all(4.0),
@@ -38,7 +38,7 @@ Future EditDialog(BuildContext context, EditMode editMode) {
         CupertinoActionSheetAction(
           onPressed: () => {
             Navigator.pop(context),
-            Navigator.pushNamed(context, reorderPageRoute, arguments: editMode)
+            Navigator.pushNamed(context, reorderPageRoute, arguments: editMode),
           },
           child: Padding(
             padding: const EdgeInsets.all(4.0),
@@ -56,7 +56,7 @@ Future EditDialog(BuildContext context, EditMode editMode) {
             if (editMode == EditMode.apps)
               {context.read<AppProvider>().reloadLists()}
             else
-              {context.read<ContactProvider>().reloadLists()}
+              {context.read<ContactProvider>().reloadLists()},
           },
           child: Padding(
             padding: const EdgeInsets.all(4.0),

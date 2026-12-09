@@ -1,14 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="xyz.arjunsinh.elderlauncher">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />    
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <application
-        android:label="Elder Launcher"
+        android:label="Grandpa Launcher"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:extractNativeLibs="true"> <!-- Fix for certain devices. https://issuetracker.google.com/issues/127691101#comment42 -->
+        android:roundIcon="@mipmap/ic_launcher_round">
         <activity
             android:name=".MainActivity"
             android:launchMode="singleTop"

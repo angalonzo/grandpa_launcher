@@ -10,8 +10,9 @@ class NativeMethods {
   */
 
   Future<bool> hasTelephoneFeature() async {
-    var hasTelephoneFeatureResult =
-        await platformContacts.invokeMethod<bool>('hasTelephoneFeature');
+    var hasTelephoneFeatureResult = await platformContacts.invokeMethod<bool>(
+      'hasTelephoneFeature',
+    );
     return hasTelephoneFeatureResult ?? false;
   }
 
@@ -32,8 +33,9 @@ class NativeMethods {
   */
 
   Future<bool> canSetDefaultLauncher() async {
-    var canSetDefaultLauncherResult =
-        await platformCore.invokeMethod<bool>('canSetDefaultLauncher');
+    var canSetDefaultLauncherResult = await platformCore.invokeMethod<bool>(
+      'canSetDefaultLauncher',
+    );
     return canSetDefaultLauncherResult ?? false;
   }
 
@@ -41,9 +43,8 @@ class NativeMethods {
     platformCore.invokeMethod('setDefaultLauncher');
   }
 
-  Future<List<String>> getDeprecatedPrefsList() async {
-    var favAppsInDeprecatedList =
-        await platformCore.invokeListMethod<String>('getDeprecatedFavAppIds');
-    return favAppsInDeprecatedList ?? <String>[];
-  }
+  /// Emits the package name of every app that is installed, removed or updated.
+  Stream<String?> appChanges() => const EventChannel(
+    channelAppChanges,
+  ).receiveBroadcastStream().map((event) => event as String?);
 }

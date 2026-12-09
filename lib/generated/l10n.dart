@@ -180,10 +180,10 @@ class S {
     );
   }
 
-  /// `Open apps and contacts faster by making Elder Launcher the home app.`
+  /// `Open apps and contacts faster by making Grandpa Launcher the home app.`
   String get msgNotDefaultLauncher {
     return Intl.message(
-      'Open apps and contacts faster by making Elder Launcher the home app.',
+      'Open apps and contacts faster by making Grandpa Launcher the home app.',
       name: 'msgNotDefaultLauncher',
       desc: '',
       args: [],

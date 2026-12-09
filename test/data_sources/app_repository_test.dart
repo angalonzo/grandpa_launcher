@@ -1,67 +1,28 @@
-import 'package:collection/collection.dart';
-import 'package:elder_launcher/constants/keys.dart';
-import 'package:elder_launcher/data_sources/app_repository.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:grandpa_launcher/data_sources/app_repository.dart';
 import '../test_data/fake_apps.dart';
 import '../test_utils/set_mock_apps.dart';
 
 void main() {
-  setUpAll(() {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    setMockApps();
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(setMockApps);
+
+  test('Loads all apps sorted by name', () async {
+    expect(await AppRepository().getAllItems(), fakeAllApps);
   });
 
-  test('Loads all apps', () async {
-    await AppRepository().getAllItems().then(
-      (allApps) {
-        expect(allApps, fakeAllApps);
-      },
-    );
+  test('Loads fav apps in the order the user chose', () async {
+    expect(await AppRepository().getFavItems(), fakeFavApps);
   });
 
-  test('Loads fav apps', () async {
-    await AppRepository().getFavItems().then(
-      (favApps) {
-        expect(favApps, fakeFavApps);
-      },
-    );
+  test('Excludes fav apps that are no longer installed', () async {
+    setMockApps(favPackageNames: [...fakeFavPackageNames, 'com.doesntexist']);
+    expect(await AppRepository().getFavItems(), fakeFavApps);
   });
 
-  group('Scenario: Missing Fav App', () {
-    setUp(() {
-      TestWidgetsFlutterBinding.ensureInitialized();
-
-      // Add package name of app that isn't installed
-      final packageNames = fakeFavPackageNames.toList();
-      packageNames.add('com.doesntexist');
-
-      SharedPreferences.setMockInitialValues(
-          <String, Object>{'flutter.$keyFavApps': packageNames});
-
-      const deviceAppsChannel = MethodChannel('g123k/device_apps');
-      final allApps = fakeInstalledApps;
-
-      deviceAppsChannel.setMockMethodCallHandler((call) async {
-        if (call.method == 'getInstalledApps') {
-          return allApps;
-        }
-
-        if (call.method == 'getApp') {
-          return allApps.firstWhereOrNull(
-              (app) => app['package_name'] == call.arguments['package_name']);
-        }
-      });
-    });
-
-    test('Excludes missing fav app', () async {
-      await AppRepository().getFavItems().then(
-        (favApps) {
-          // Loads favourite apps excluding the one that doesn't exist
-          expect(favApps, fakeFavApps);
-        },
-      );
-    });
+  test('Returns no fav apps when none were chosen', () async {
+    setMockApps(favPackageNames: []);
+    expect(await AppRepository().getFavItems(), isEmpty);
   });
 }
