@@ -1,4 +1,3 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../constants/edit_mode.dart';
@@ -7,26 +6,16 @@ import '../../../providers/date_time_provider.dart';
 import '../../../ui/pages/home_page/apps_tab.dart';
 import '../../../ui/pages/home_page/contacts_tab.dart';
 import '../../../ui/pages/home_page/edit_dialog.dart';
-import '../../../ui/theme.dart';
 import '../sos/sos_button.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var _appBarTextSizeGroup = AutoSizeGroup();
-
-    void openEditDialog(int tabIndex) {
-      EditMode editMode;
-
-      if (tabIndex == 0) {
-        editMode = EditMode.apps;
-      } else {
-        editMode = EditMode.contacts;
-      }
-
-      EditDialog(context, editMode);
+    void openEditDialog() {
+      final tabIndex = DefaultTabController.of(context).index;
+      EditDialog(context, tabIndex == 0 ? EditMode.apps : EditMode.contacts);
     }
 
     return PopScope(
@@ -34,93 +23,132 @@ class HomePage extends StatelessWidget {
       child: ChangeNotifierProvider(
         create: (_) => DateTimeProvider(),
         child: Scaffold(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          appBar: AppBar(
-            leading: const SosButton(),
-            leadingWidth: 96,
-            actions: <Widget>[
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                child: IconButton(
-                  icon: const Icon(Icons.edit),
-                  onPressed: () {
-                    openEditDialog(DefaultTabController.of(context).index);
-                  },
-                ),
-              ),
-            ],
-            centerTitle: true,
-            title: Consumer<DateTimeProvider>(
-              builder: (_, dateTimeProvider, __) => AutoSizeText(
-                dateTimeProvider.time,
-                maxLines: 1,
-                style: TextStyles.headerTime,
-              ),
-            ),
-            bottom: PreferredSize(
-              preferredSize: const Size(0, 80),
-              child: Column(
-                children: <Widget>[
-                  Consumer<DateTimeProvider>(
-                    builder: (_, dateTimeProvider, __) => AutoSizeText(
-                      dateTimeProvider.date,
-                      group: _appBarTextSizeGroup,
-                      maxLines: 1,
-                      style: TextStyles.headerDate,
-                    ),
-                  ),
-                  TabBar(
-                    tabs: [
-                      Tab(
-                        child: Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              const Padding(
-                                padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
-                                child: Icon(Icons.apps),
-                              ),
-                              Flexible(
-                                child: AutoSizeText(
-                                  S.of(context).Apps,
-                                  group: _appBarTextSizeGroup,
-                                  maxLines: 1,
-                                  style: const TextStyle(fontSize: 50),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                  child: Row(
+                    children: [
+                      const SizedBox(
+                        width: 120,
+                        height: 64,
+                        child: SosButton(),
                       ),
-                      Tab(
-                        child: Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              const Padding(
-                                padding: EdgeInsets.fromLTRB(0, 0, 4.0, 0),
-                                child: Icon(Icons.contacts),
-                              ),
-                              Flexible(
-                                child: AutoSizeText(
-                                  S.of(context).Contacts,
-                                  group: _appBarTextSizeGroup,
-                                  maxLines: 1,
-                                  style: const TextStyle(fontSize: 50),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      const Spacer(),
+                      IconButton.filledTonal(
+                        tooltip: S.of(context).dlgEditTitle,
+                        icon: const Icon(Icons.tune_rounded),
+                        onPressed: openEditDialog,
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+                const _ClockHeader(),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  child: _HomeTabs(),
+                ),
+                const Expanded(
+                  child: TabBarView(
+                    children: <Widget>[AppsTab(), ContactsTab()],
+                  ),
+                ),
+              ],
             ),
           ),
-          body: const TabBarView(children: <Widget>[AppsTab(), ContactsTab()]),
         ),
+      ),
+    );
+  }
+}
+
+/// Big time and date, like a lock screen.
+class _ClockHeader extends StatelessWidget {
+  const _ClockHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Consumer<DateTimeProvider>(
+      builder: (_, dateTime, __) => Padding(
+        padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                dateTime.time,
+                maxLines: 1,
+                style: text.displayLarge?.copyWith(color: scheme.primary),
+              ),
+            ),
+            Text(
+              _capitalize(dateTime.date),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: text.titleLarge?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static String _capitalize(String s) =>
+      s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+}
+
+/// Apps / Contacts switch drawn as a rounded pill.
+class _HomeTabs extends StatelessWidget {
+  const _HomeTabs();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+
+    Tab tab(IconData icon, String label) => Tab(
+      height: 64,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 28),
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(label, maxLines: 1, overflow: TextOverflow.fade),
+          ),
+        ],
+      ),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(40),
+      ),
+      child: TabBar(
+        dividerHeight: 0,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: BoxDecoration(
+          color: scheme.primary,
+          borderRadius: BorderRadius.circular(34),
+        ),
+        labelColor: scheme.onPrimary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
+        labelStyle: text.titleMedium,
+        unselectedLabelStyle: text.titleMedium,
+        splashBorderRadius: BorderRadius.circular(34),
+        tabs: [
+          tab(Icons.apps_rounded, S.of(context).Apps),
+          tab(Icons.people_alt_rounded, S.of(context).Contacts),
+        ],
       ),
     );
   }

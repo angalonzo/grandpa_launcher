@@ -13,9 +13,7 @@ import '../../../ui/pages/home_page/fav_grid_view.dart';
 import '../../common/action_panel.dart';
 
 class ContactsTab extends StatelessWidget {
-  const ContactsTab({
-    Key? key,
-  }) : super(key: key);
+  const ContactsTab({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +48,11 @@ class ContactsTab extends StatelessWidget {
                     contactProvider.isPhonePermissionChecked &&
                     contactProvider.isPhonePermissionGranted) ...[
                   // Show Favourite Contacts
-                  FavItemsView(contactProvider.favContacts, openContactDialog,
-                      isContacts: true)
+                  FavItemsView(
+                    contactProvider.favContacts,
+                    openContactDialog,
+                    isContacts: true,
+                  ),
                 ] else if (contactProvider.isFavListLoaded &&
                     contactProvider.favContacts.isNotEmpty &&
                     contactProvider.isPhonePermissionChecked &&
@@ -62,13 +63,17 @@ class ContactsTab extends StatelessWidget {
                   ActionPanel(
                     heading: S.of(context).btnGrantPermission,
                     body: InfoActionWidget(
-                        S.of(context).msgNoPhonePermission,
-                        S.of(context).btnGrantPermission,
-                        Icons.phone,
-                        requestPhonePermission),
+                      S.of(context).msgNoPhonePermission,
+                      S.of(context).btnGrantPermission,
+                      Icons.phone,
+                      requestPhonePermission,
+                    ),
                   ),
-                  FavItemsView(contactProvider.favContacts, openContactDialog,
-                      isContacts: true)
+                  FavItemsView(
+                    contactProvider.favContacts,
+                    openContactDialog,
+                    isContacts: true,
+                  ),
                 ] else if (contactProvider.isFavListLoaded &&
                     contactProvider.favContacts.isEmpty) ...[
                   // Show Add Favourites Prompt
@@ -84,11 +89,12 @@ class ContactsTab extends StatelessWidget {
                   // Show Contacts Permission Prompt
                   Expanded(
                     child: InfoActionWidget(
-                        S.of(context).msgNoContactsPermission,
-                        S.of(context).btnGrantPermission,
-                        Icons.perm_contact_calendar,
-                        requestContactsPermission),
-                  )
+                      S.of(context).msgNoContactsPermission,
+                      S.of(context).btnGrantPermission,
+                      Icons.perm_contact_calendar,
+                      requestContactsPermission,
+                    ),
+                  ),
                 ] else ...[
                   const LoadingWidget(),
                 ],
@@ -101,6 +107,7 @@ class ContactsTab extends StatelessWidget {
           child: PrimaryButton(
             S.of(context).btnAllContacts,
             openAllContacts,
+            icon: Icons.contacts_rounded,
           ),
         ),
       ],

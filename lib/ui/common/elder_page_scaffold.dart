@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import '../../../generated/l10n.dart';
-import '../theme.dart';
 import 'buttons.dart';
 
 class ElderPageScaffold extends StatelessWidget {
-  /// Creates a Scaffold with a styled title and large back button.
+  /// A screen with a large title and a large back button at the bottom.
   const ElderPageScaffold({
     required this.title,
     required this.body,
     this.floatingActionButton,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   final Widget body;
   final String title;
@@ -18,36 +17,27 @@ class ElderPageScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void backToHome() {
-      Navigator.pop(context);
-    }
-
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title, style: TextStyles.headerDate),
-        automaticallyImplyLeading: false,
-        centerTitle: true,
-        elevation: 0,
-      ),
-      backgroundColor: Theme.of(context).primaryColor,
-      body: Column(
-        children: <Widget>[
-          Flexible(
-            child: ClipRRect(
-              borderRadius: const BorderRadius.only(
-                topRight: Radius.circular(20),
-              ),
-              child: Container(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                child: body,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.headlineLarge,
               ),
             ),
-          ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: PrimaryButton(S.of(context).btnBackToHome, backToHome),
-          ),
-        ],
+            Expanded(child: body),
+            PrimaryButton(
+              S.of(context).btnBackToHome,
+              () => Navigator.pop(context),
+              icon: Icons.arrow_back_rounded,
+            ),
+          ],
+        ),
       ),
       floatingActionButton: floatingActionButton,
     );

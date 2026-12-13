@@ -10,6 +10,7 @@ import '../../common/info_action_widget.dart';
 import '../../common/loading_widget.dart';
 import '../../theme.dart';
 import '../home_page/fav_grid_view.dart';
+import '../onboarding/onboarding_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -19,9 +20,7 @@ class SettingsPage extends StatelessWidget {
     final s = S.of(context);
     final settings = context.watch<SettingsProvider>();
     final contact = settings.emergencyContact;
-    final subtle = Theme.of(
-      context,
-    ).colorScheme.onSurface.withValues(alpha: 0.65);
+    final subtle = Theme.of(context).colorScheme.onSurfaceVariant;
 
     return ElderPageScaffold(
       title: s.settingsTitle,
@@ -32,7 +31,11 @@ class SettingsPage extends StatelessWidget {
           Card(
             child: ListTile(
               contentPadding: const EdgeInsets.all(12),
-              leading: const Icon(Icons.sos, color: sosRed, size: 48),
+              leading: const Icon(
+                Icons.emergency_rounded,
+                color: sosRed,
+                size: 48,
+              ),
               title: Text(
                 contact?.name ?? s.settingsNoEmergencyContact,
                 style: TextStyles.favTitle,
@@ -94,6 +97,27 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(12),
+              leading: Icon(
+                Icons.auto_awesome_rounded,
+                size: 44,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              title: Text(s.settingsRunOnboarding, style: TextStyles.favTitle),
+              subtitle: Text(
+                s.settingsRunOnboardingHint,
+                style: TextStyles.favSubtitle.copyWith(color: subtle),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded, size: 36),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const OnboardingPage()),
               ),
             ),
           ),

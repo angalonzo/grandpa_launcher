@@ -12,9 +12,7 @@ import '../../../ui/pages/home_page/fav_grid_view.dart';
 import '../../common/action_panel.dart';
 
 class AppsTab extends StatelessWidget {
-  const AppsTab({
-    Key? key,
-  }) : super(key: key);
+  const AppsTab({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -34,50 +32,57 @@ class AppsTab extends StatelessWidget {
       context.read<AppProvider>().setDefaultLauncher();
     }
 
-    return Column(children: <Widget>[
-      Flexible(
-        child: Consumer<AppProvider>(
-          builder: (_, appProvider, __) => Column(
-            children: <Widget>[
-              if (appProvider.isFavListLoaded &&
-                  appProvider.favApps.isNotEmpty &&
-                  !appProvider.canSetDefaultLauncher) ...[
-                // Show Favourite Apps
-                FavItemsView(appProvider.favApps, launchApp),
-              ] else if (appProvider.isFavListLoaded &&
-                  appProvider.favApps.isNotEmpty &&
-                  appProvider.canSetDefaultLauncher) ...[
-                // Show Favourite Apps with Set Default Launcher Prompt
-                ActionPanel(
-                  heading: S.of(context).btnSetDefaultLauncher,
-                  body: InfoActionWidget(
+    return Column(
+      children: <Widget>[
+        Flexible(
+          child: Consumer<AppProvider>(
+            builder: (_, appProvider, __) => Column(
+              children: <Widget>[
+                if (appProvider.isFavListLoaded &&
+                    appProvider.favApps.isNotEmpty &&
+                    !appProvider.canSetDefaultLauncher) ...[
+                  // Show Favourite Apps
+                  FavItemsView(appProvider.favApps, launchApp),
+                ] else if (appProvider.isFavListLoaded &&
+                    appProvider.favApps.isNotEmpty &&
+                    appProvider.canSetDefaultLauncher) ...[
+                  // Show Favourite Apps with Set Default Launcher Prompt
+                  ActionPanel(
+                    heading: S.of(context).btnSetDefaultLauncher,
+                    body: InfoActionWidget(
                       S.of(context).msgNotDefaultLauncher,
                       S.of(context).btnSetDefaultLauncher,
                       Icons.home,
-                      setDefaultLauncher),
-                ),
-                FavItemsView(appProvider.favApps, launchApp)
-              ] else if (appProvider.isFavListLoaded &&
-                  appProvider.favApps.isEmpty) ...[
-                // Show Add Favourites Prompt
-                Expanded(
-                  child: InfoActionWidget.add(
-                    message: S.of(context).msgNoFavourites,
-                    buttonLabel: S.of(context).btnAddFavApps,
-                    buttonOnClickAction: openEditScreen,
+                      setDefaultLauncher,
+                    ),
                   ),
-                ),
-              ] else ...[
-                const LoadingWidget()
+                  FavItemsView(appProvider.favApps, launchApp),
+                ] else if (appProvider.isFavListLoaded &&
+                    appProvider.favApps.isEmpty) ...[
+                  // Show Add Favourites Prompt
+                  Expanded(
+                    child: InfoActionWidget.add(
+                      message: S.of(context).msgNoFavourites,
+                      buttonLabel: S.of(context).btnAddFavApps,
+                      buttonOnClickAction: openEditScreen,
+                    ),
+                  ),
+                ] else ...[
+                  const LoadingWidget(),
+                ],
               ],
-            ],
+            ),
           ),
         ),
-      ),
-      Align(
-        alignment: Alignment.bottomCenter,
-        child: PrimaryButton(S.of(context).btnAllApps, openAllApps),
-      ),
-    ]);
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: PrimaryButton(
+            S.of(context).btnAllApps,
+            openAllApps,
+            icon: Icons.apps_rounded,
+          ),
+        ),
+      ],
+    );
   }
 }

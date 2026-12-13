@@ -24,14 +24,30 @@ class SosButton extends StatelessWidget {
           child: InkWell(
             customBorder: const StadiumBorder(),
             onTap: () => showSosDialog(context),
-            child: const Center(
-              child: Text(
-                'SOS',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1,
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.emergency_rounded,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                    SizedBox(width: 6),
+                    Text(
+                      'SOS',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w900,
+                        fontVariations: [FontVariation.weight(900)],
+                        letterSpacing: 1,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -76,7 +92,10 @@ Future<void> showSosDialog(BuildContext context) {
             _BigButton(
               label: s.dlgCancel,
               icon: Icons.close,
-              color: elderGrey,
+              color: Theme.of(
+                dialogContext,
+              ).colorScheme.surfaceContainerHighest,
+              foreground: Theme.of(dialogContext).colorScheme.onSurface,
               onPressed: () => Navigator.pop(dialogContext),
             ),
           ],
@@ -88,12 +107,12 @@ Future<void> showSosDialog(BuildContext context) {
         title: Text(
           s.sosTitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+          style: Theme.of(dialogContext).textTheme.headlineMedium,
         ),
         content: Text(
           s.sosMessage(contact.name),
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 24),
+          style: Theme.of(dialogContext).textTheme.titleLarge,
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
@@ -109,7 +128,8 @@ Future<void> showSosDialog(BuildContext context) {
           _BigButton(
             label: s.dlgCancel,
             icon: Icons.close,
-            color: elderGrey,
+            color: Theme.of(dialogContext).colorScheme.surfaceContainerHighest,
+            foreground: Theme.of(dialogContext).colorScheme.onSurface,
             onPressed: () => Navigator.pop(dialogContext),
           ),
         ],
@@ -124,12 +144,14 @@ class _BigButton extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.onPressed,
+    this.foreground = Colors.white,
   });
 
   final String label;
   final IconData icon;
   final Color color;
   final VoidCallback onPressed;
+  final Color foreground;
 
   @override
   Widget build(BuildContext context) {
@@ -138,14 +160,13 @@ class _BigButton extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: ElevatedButton.icon(
-          style: ElevatedButton.styleFrom(
+          style: FilledButton.styleFrom(
             backgroundColor: color,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+            foregroundColor: foreground,
           ),
           onPressed: onPressed,
-          icon: Icon(icon, size: 32),
-          label: Text(label, style: const TextStyle(fontSize: 24)),
+          icon: Icon(icon),
+          label: Text(label, textAlign: TextAlign.center),
         ),
       ),
     );

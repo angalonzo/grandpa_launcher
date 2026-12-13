@@ -659,6 +659,231 @@ class S {
   String get descProductivity {
     return Intl.message('Tools', name: 'descProductivity', desc: '', args: []);
   }
+
+  /// `Step {current} of {total}`
+  String obStep(int current, int total) {
+    return Intl.message(
+      'Step $current of $total',
+      name: 'obStep',
+      desc: '',
+      args: [current, total],
+    );
+  }
+
+  /// `Skip`
+  String get obSkip {
+    return Intl.message('Skip', name: 'obSkip', desc: '', args: []);
+  }
+
+  /// `Back`
+  String get obBack {
+    return Intl.message('Back', name: 'obBack', desc: '', args: []);
+  }
+
+  /// `Next`
+  String get obNext {
+    return Intl.message('Next', name: 'obNext', desc: '', args: []);
+  }
+
+  /// `Start`
+  String get obStart {
+    return Intl.message('Start', name: 'obStart', desc: '', args: []);
+  }
+
+  /// `Go to home`
+  String get obFinish {
+    return Intl.message('Go to home', name: 'obFinish', desc: '', args: []);
+  }
+
+  /// `Hello!`
+  String get obWelcomeTitle {
+    return Intl.message('Hello!', name: 'obWelcomeTitle', desc: '', args: []);
+  }
+
+  /// `Let's get the phone ready in a few simple steps.`
+  String get obWelcomeBody {
+    return Intl.message(
+      'Let\'s get the phone ready in a few simple steps.',
+      name: 'obWelcomeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home screen`
+  String get obHomeAppTitle {
+    return Intl.message(
+      'Home screen',
+      name: 'obHomeAppTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `So the phone always comes back here when you press the home button.`
+  String get obHomeAppBody {
+    return Intl.message(
+      'So the phone always comes back here when you press the home button.',
+      name: 'obHomeAppBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use Grandpa Launcher`
+  String get obHomeAppButton {
+    return Intl.message(
+      'Use Grandpa Launcher',
+      name: 'obHomeAppButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done. Grandpa Launcher is now the home screen.`
+  String get obHomeAppDone {
+    return Intl.message(
+      'Done. Grandpa Launcher is now the home screen.',
+      name: 'obHomeAppDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Which apps do you use?`
+  String get obAppsTitle {
+    return Intl.message(
+      'Which apps do you use?',
+      name: 'obAppsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tick the ones you want on the main screen.`
+  String get obAppsBody {
+    return Intl.message(
+      'Tick the ones you want on the main screen.',
+      name: 'obAppsBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Who do you call the most?`
+  String get obContactsTitle {
+    return Intl.message(
+      'Who do you call the most?',
+      name: 'obContactsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tick the people you want one tap away.`
+  String get obContactsBody {
+    return Intl.message(
+      'Tick the people you want one tap away.',
+      name: 'obContactsBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Emergency contact`
+  String get obSosTitle {
+    return Intl.message(
+      'Emergency contact',
+      name: 'obSosTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The red SOS button will call this person.`
+  String get obSosBody {
+    return Intl.message(
+      'The red SOS button will call this person.',
+      name: 'obSosBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose someone else`
+  String get obSosOther {
+    return Intl.message(
+      'Choose someone else',
+      name: 'obSosOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You can choose later in Settings.`
+  String get obSosLater {
+    return Intl.message(
+      'You can choose later in Settings.',
+      name: 'obSosLater',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do you want to see your apps?`
+  String get obLayoutTitle {
+    return Intl.message(
+      'How do you want to see your apps?',
+      name: 'obLayoutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You can change it any time.`
+  String get obLayoutBody {
+    return Intl.message(
+      'You can change it any time.',
+      name: 'obLayoutBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All set!`
+  String get obDoneTitle {
+    return Intl.message('All set!', name: 'obDoneTitle', desc: '', args: []);
+  }
+
+  /// `To change anything later, tap the settings button at the top right.`
+  String get obDoneBody {
+    return Intl.message(
+      'To change anything later, tap the settings button at the top right.',
+      name: 'obDoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up the phone again`
+  String get settingsRunOnboarding {
+    return Intl.message(
+      'Set up the phone again',
+      name: 'settingsRunOnboarding',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Repeat the welcome assistant`
+  String get settingsRunOnboardingHint {
+    return Intl.message(
+      'Repeat the welcome assistant',
+      name: 'settingsRunOnboardingHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

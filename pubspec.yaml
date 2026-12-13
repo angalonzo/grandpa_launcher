@@ -9,6 +9,7 @@ environment:
 
 dependencies:
   auto_size_text: ^3.0.0
+  dynamic_color: ^2.1.0
   flutter:
     sdk: flutter
   flutter_contacts: ^2.6.4
@@ -29,6 +30,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: AtkinsonHyperlegibleNext
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
 
 flutter_intl:
   enabled: true

@@ -82,5 +82,41 @@
                 "type": "String"
             }
         }
+    },
+    "obStep": "Step {current} of {total}",
+    "obSkip": "Skip",
+    "obBack": "Back",
+    "obNext": "Next",
+    "obStart": "Start",
+    "obFinish": "Go to home",
+    "obWelcomeTitle": "Hello!",
+    "obWelcomeBody": "Let's get the phone ready in a few simple steps.",
+    "obHomeAppTitle": "Home screen",
+    "obHomeAppBody": "So the phone always comes back here when you press the home button.",
+    "obHomeAppButton": "Use Grandpa Launcher",
+    "obHomeAppDone": "Done. Grandpa Launcher is now the home screen.",
+    "obAppsTitle": "Which apps do you use?",
+    "obAppsBody": "Tick the ones you want on the main screen.",
+    "obContactsTitle": "Who do you call the most?",
+    "obContactsBody": "Tick the people you want one tap away.",
+    "obSosTitle": "Emergency contact",
+    "obSosBody": "The red SOS button will call this person.",
+    "obSosOther": "Choose someone else",
+    "obSosLater": "You can choose later in Settings.",
+    "obLayoutTitle": "How do you want to see your apps?",
+    "obLayoutBody": "You can change it any time.",
+    "obDoneTitle": "All set!",
+    "obDoneBody": "To change anything later, tap the settings button at the top right.",
+    "settingsRunOnboarding": "Set up the phone again",
+    "settingsRunOnboardingHint": "Repeat the welcome assistant",
+    "@obStep": {
+        "placeholders": {
+            "current": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
     }
 }
