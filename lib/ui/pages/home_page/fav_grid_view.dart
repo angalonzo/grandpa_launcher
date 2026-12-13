@@ -49,23 +49,26 @@ class FavListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = S.of(context);
     return Expanded(
-      child: ListView.builder(
-        padding: const EdgeInsets.all(6),
+      child: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         itemCount: favItems.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final item = favItems[index];
           final subtitle = isContacts ? item.id : describeApp(s, item);
           return Card(
-            elevation: 3,
-            margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
             child: InkWell(
               onTap: () => itemOnClickAction(item),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    ItemIcon(item, size: 76, isContact: isContacts),
-                    const SizedBox(width: 16),
+                    ItemIcon(
+                      item,
+                      size: Values.favIconSize,
+                      isContact: isContacts,
+                    ),
+                    const SizedBox(width: 20),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,7 +88,7 @@ class FavListView extends StatelessWidget {
                               style: TextStyles.favSubtitle.copyWith(
                                 color: Theme.of(
                                   context,
-                                ).colorScheme.onSurface.withValues(alpha: 0.65),
+                                ).colorScheme.onSurfaceVariant,
                               ),
                             ),
                         ],
@@ -121,9 +124,11 @@ class FavGridView extends StatelessWidget {
 
     return Expanded(
       child: GridView.count(
-        childAspectRatio: 1,
+        childAspectRatio: 0.95,
         crossAxisCount: 2,
-        padding: const EdgeInsets.all(6),
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         children: favItems.map((item) {
           return FavItemCard(
             item: item,
@@ -154,12 +159,10 @@ class FavItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Theme.of(context).cardColor,
-      elevation: 4,
       child: InkWell(
         onTap: () => itemOnClickAction(item),
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
           child: Column(
             children: <Widget>[
               Expanded(
@@ -220,13 +223,17 @@ class ItemIcon extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return CircleAvatar(
       radius: size / 2,
-      backgroundColor: scheme.secondary,
+      backgroundColor: scheme.tertiaryContainer,
+      foregroundColor: scheme.onTertiaryContainer,
       child: isContact
           ? Text(
               item.name.characters.first.toUpperCase(),
-              style: TextStyle(fontSize: size * 0.45, color: Colors.white),
+              style: TextStyle(
+                fontSize: size * 0.45,
+                fontWeight: FontWeight.w700,
+              ),
             )
-          : Icon(Icons.apps, size: size * 0.55, color: Colors.white),
+          : Icon(Icons.apps_rounded, size: size * 0.55),
     );
   }
 }

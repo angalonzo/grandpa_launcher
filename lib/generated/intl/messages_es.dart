@@ -20,9 +20,11 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'es';
 
-  static String m0(name) => "Llamar a ${name}";
+  static String m0(current, total) => "Paso ${current} de ${total}";
 
-  static String m1(name) => "Se llamará a ${name}.";
+  static String m1(name) => "Llamar a ${name}";
+
+  static String m2(name) => "Se llamará a ${name}.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -129,6 +131,60 @@ class MessageLookup extends MessageLookupByLibrary {
     "msgNotDefaultLauncher": MessageLookupByLibrary.simpleMessage(
       "Abra aplicaciones y contactos más rápido haciendo que Grandpa Launcher sea la aplicación de inicio.",
     ),
+    "obAppsBody": MessageLookupByLibrary.simpleMessage(
+      "Marca las que quieres ver en la pantalla principal.",
+    ),
+    "obAppsTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Qué aplicaciones usas?",
+    ),
+    "obBack": MessageLookupByLibrary.simpleMessage("Atrás"),
+    "obContactsBody": MessageLookupByLibrary.simpleMessage(
+      "Marca a las personas que quieres tener a un toque.",
+    ),
+    "obContactsTitle": MessageLookupByLibrary.simpleMessage(
+      "¿A quién llamas más?",
+    ),
+    "obDoneBody": MessageLookupByLibrary.simpleMessage(
+      "Para cambiar algo después, toca el botón de ajustes arriba a la derecha.",
+    ),
+    "obDoneTitle": MessageLookupByLibrary.simpleMessage("¡Todo listo!"),
+    "obFinish": MessageLookupByLibrary.simpleMessage("Ir al inicio"),
+    "obHomeAppBody": MessageLookupByLibrary.simpleMessage(
+      "Así el teléfono siempre vuelve aquí al pulsar el botón de inicio.",
+    ),
+    "obHomeAppButton": MessageLookupByLibrary.simpleMessage(
+      "Usar Grandpa Launcher",
+    ),
+    "obHomeAppDone": MessageLookupByLibrary.simpleMessage(
+      "Listo. Grandpa Launcher ya es la pantalla de inicio.",
+    ),
+    "obHomeAppTitle": MessageLookupByLibrary.simpleMessage(
+      "Pantalla de inicio",
+    ),
+    "obLayoutBody": MessageLookupByLibrary.simpleMessage(
+      "Puedes cambiarlo cuando quieras.",
+    ),
+    "obLayoutTitle": MessageLookupByLibrary.simpleMessage(
+      "¿Cómo quieres ver tus apps?",
+    ),
+    "obNext": MessageLookupByLibrary.simpleMessage("Siguiente"),
+    "obSkip": MessageLookupByLibrary.simpleMessage("Saltar"),
+    "obSosBody": MessageLookupByLibrary.simpleMessage(
+      "El botón rojo SOS llamará a esta persona.",
+    ),
+    "obSosLater": MessageLookupByLibrary.simpleMessage(
+      "Puedes elegirlo después en Ajustes.",
+    ),
+    "obSosOther": MessageLookupByLibrary.simpleMessage("Elegir otra persona"),
+    "obSosTitle": MessageLookupByLibrary.simpleMessage(
+      "Contacto de emergencia",
+    ),
+    "obStart": MessageLookupByLibrary.simpleMessage("Empezar"),
+    "obStep": m0,
+    "obWelcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Vamos a dejar el teléfono listo en unos pasos sencillos.",
+    ),
+    "obWelcomeTitle": MessageLookupByLibrary.simpleMessage("¡Hola!"),
     "settingsChooseEmergencyContact": MessageLookupByLibrary.simpleMessage(
       "Elegir contacto SOS",
     ),
@@ -155,10 +211,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsRemoveEmergencyContact": MessageLookupByLibrary.simpleMessage(
       "Quitar contacto de emergencia",
     ),
+    "settingsRunOnboarding": MessageLookupByLibrary.simpleMessage(
+      "Volver a configurar el teléfono",
+    ),
+    "settingsRunOnboardingHint": MessageLookupByLibrary.simpleMessage(
+      "Repite el asistente de bienvenida",
+    ),
     "settingsTitle": MessageLookupByLibrary.simpleMessage("Ajustes"),
-    "sosCall": m0,
+    "sosCall": m1,
     "sosChooseContact": MessageLookupByLibrary.simpleMessage("Elegir contacto"),
-    "sosMessage": m1,
+    "sosMessage": m2,
     "sosNoContactMessage": MessageLookupByLibrary.simpleMessage(
       "Elige a quién llamar cuando se pulse el botón SOS.",
     ),

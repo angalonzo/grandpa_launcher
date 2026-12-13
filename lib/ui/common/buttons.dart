@@ -1,67 +1,48 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import '../../constants/custom_functions.dart';
-import '../theme.dart';
 
+/// A big pill button with an arrow, used to move forward.
 class FatButton extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidFunction onClickAction;
 
-  const FatButton(this.label, this.icon, this.onClickAction, {Key? key})
-      : super(key: key);
-  const FatButton.next(this.label, this.onClickAction, {Key? key})
-      : icon = Icons.navigate_next,
-        super(key: key);
+  const FatButton(this.label, this.icon, this.onClickAction, {super.key});
+  const FatButton.next(this.label, this.onClickAction, {super.key})
+    : icon = Icons.arrow_forward_rounded;
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return FilledButton.icon(
       onPressed: onClickAction,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              label,
-              style: TextStyles.actionButtonLabel,
-            ),
-            Icon(
-              icon,
-              size: 35,
-            )
-          ],
-        ),
-      ),
+      iconAlignment: IconAlignment.end,
+      icon: Icon(icon),
+      label: Text(label),
     );
   }
 }
 
+/// The wide button at the bottom of a screen ("All apps", "Back").
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidFunction onClickAction;
+  final IconData? icon;
 
-  const PrimaryButton(this.label, this.onClickAction, {Key? key})
-      : super(key: key);
+  const PrimaryButton(this.label, this.onClickAction, {this.icon, super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Theme.of(context).primaryColor,
-      height: 70,
-      width: double.infinity,
-      child: TextButton(
-        onPressed: onClickAction,
-        style: TextButton.styleFrom(
-            backgroundColor: Theme.of(context).primaryColor,
-            padding: const EdgeInsets.only(top: 15, bottom: 15)),
-        child: AutoSizeText(
-          label,
-          maxLines: 1,
-          style: TextStyles.primaryButtonLabel,
-        ),
-      ),
+    final button = icon == null
+        ? FilledButton.tonal(onPressed: onClickAction, child: Text(label))
+        : FilledButton.tonalIcon(
+            onPressed: onClickAction,
+            icon: Icon(icon),
+            label: Text(label),
+          );
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: SizedBox(width: double.infinity, child: button),
     );
   }
 }

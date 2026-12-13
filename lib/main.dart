@@ -1,6 +1,8 @@
 import 'package:grandpa_launcher/data_sources/app_repository.dart';
 import 'package:grandpa_launcher/data_sources/contact_repository.dart';
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'generated/l10n.dart';
@@ -8,10 +10,15 @@ import 'providers/app_provider.dart';
 import 'providers/contact_provider.dart';
 import 'providers/settings_provider.dart';
 import 'ui/pages/home_page/home_page.dart';
+import 'ui/pages/onboarding/onboarding_page.dart';
 import 'ui/router.dart';
 import 'ui/theme.dart';
 
-void main() => runApp(const MyApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  runApp(const MyApp());
+}
 
 /// Spanish is used when none of the phone's languages is translated.
 const fallbackLocale = Locale('es');
@@ -53,21 +60,43 @@ class MyApp extends StatelessWidget {
           create: (_) => ContactProvider(ContactRepository()),
         ),
       ],
-      child: MaterialApp(
-        title: 'Grandpa Launcher',
-        home: const DefaultTabController(length: 2, child: HomePage()),
-        onGenerateRoute: generateRoute,
-        localizationsDelegates: const [
-          S.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        supportedLocales: S.delegate.supportedLocales,
-        localeListResolutionCallback: resolveLocale,
-        theme: tealTheme,
-        darkTheme: darkTheme,
+      child: DynamicColorBuilder(
+        // Colours come from the phone's wallpaper (Android 12+).
+        builder: (lightDynamic, darkDynamic) => MaterialApp(
+          title: 'Grandpa Launcher',
+          home: const StartScreen(),
+          onGenerateRoute: generateRoute,
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: S.delegate.supportedLocales,
+          localeListResolutionCallback: resolveLocale,
+          theme: buildTheme(
+            schemeFrom(lightDynamic?.primary, Brightness.light),
+          ),
+          darkTheme: buildTheme(
+            schemeFrom(darkDynamic?.primary, Brightness.dark),
+          ),
+        ),
       ),
     );
+  }
+}
+
+/// Shows the welcome assistant the first time, then the home screen.
+class StartScreen extends StatelessWidget {
+  const StartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<SettingsProvider>();
+    if (!settings.isLoaded) {
+      return const Scaffold(body: SizedBox.shrink());
+    }
+    if (!settings.isOnboardingDone) return const OnboardingPage();
+    return const DefaultTabController(length: 2, child: HomePage());
   }
 }

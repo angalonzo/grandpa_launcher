@@ -20,9 +20,11 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(name) => "Call ${name}";
+  static String m0(current, total) => "Step ${current} of ${total}";
 
-  static String m1(name) => "This will call ${name}.";
+  static String m1(name) => "Call ${name}";
+
+  static String m2(name) => "This will call ${name}.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -113,6 +115,56 @@ class MessageLookup extends MessageLookupByLibrary {
     "msgNotDefaultLauncher": MessageLookupByLibrary.simpleMessage(
       "Open apps and contacts faster by making Grandpa Launcher the home app.",
     ),
+    "obAppsBody": MessageLookupByLibrary.simpleMessage(
+      "Tick the ones you want on the main screen.",
+    ),
+    "obAppsTitle": MessageLookupByLibrary.simpleMessage(
+      "Which apps do you use?",
+    ),
+    "obBack": MessageLookupByLibrary.simpleMessage("Back"),
+    "obContactsBody": MessageLookupByLibrary.simpleMessage(
+      "Tick the people you want one tap away.",
+    ),
+    "obContactsTitle": MessageLookupByLibrary.simpleMessage(
+      "Who do you call the most?",
+    ),
+    "obDoneBody": MessageLookupByLibrary.simpleMessage(
+      "To change anything later, tap the settings button at the top right.",
+    ),
+    "obDoneTitle": MessageLookupByLibrary.simpleMessage("All set!"),
+    "obFinish": MessageLookupByLibrary.simpleMessage("Go to home"),
+    "obHomeAppBody": MessageLookupByLibrary.simpleMessage(
+      "So the phone always comes back here when you press the home button.",
+    ),
+    "obHomeAppButton": MessageLookupByLibrary.simpleMessage(
+      "Use Grandpa Launcher",
+    ),
+    "obHomeAppDone": MessageLookupByLibrary.simpleMessage(
+      "Done. Grandpa Launcher is now the home screen.",
+    ),
+    "obHomeAppTitle": MessageLookupByLibrary.simpleMessage("Home screen"),
+    "obLayoutBody": MessageLookupByLibrary.simpleMessage(
+      "You can change it any time.",
+    ),
+    "obLayoutTitle": MessageLookupByLibrary.simpleMessage(
+      "How do you want to see your apps?",
+    ),
+    "obNext": MessageLookupByLibrary.simpleMessage("Next"),
+    "obSkip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "obSosBody": MessageLookupByLibrary.simpleMessage(
+      "The red SOS button will call this person.",
+    ),
+    "obSosLater": MessageLookupByLibrary.simpleMessage(
+      "You can choose later in Settings.",
+    ),
+    "obSosOther": MessageLookupByLibrary.simpleMessage("Choose someone else"),
+    "obSosTitle": MessageLookupByLibrary.simpleMessage("Emergency contact"),
+    "obStart": MessageLookupByLibrary.simpleMessage("Start"),
+    "obStep": m0,
+    "obWelcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Let\'s get the phone ready in a few simple steps.",
+    ),
+    "obWelcomeTitle": MessageLookupByLibrary.simpleMessage("Hello!"),
     "settingsChooseEmergencyContact": MessageLookupByLibrary.simpleMessage(
       "Choose SOS contact",
     ),
@@ -139,10 +191,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "settingsRemoveEmergencyContact": MessageLookupByLibrary.simpleMessage(
       "Remove emergency contact",
     ),
+    "settingsRunOnboarding": MessageLookupByLibrary.simpleMessage(
+      "Set up the phone again",
+    ),
+    "settingsRunOnboardingHint": MessageLookupByLibrary.simpleMessage(
+      "Repeat the welcome assistant",
+    ),
     "settingsTitle": MessageLookupByLibrary.simpleMessage("Settings"),
-    "sosCall": m0,
+    "sosCall": m1,
     "sosChooseContact": MessageLookupByLibrary.simpleMessage("Choose contact"),
-    "sosMessage": m1,
+    "sosMessage": m2,
     "sosNoContactMessage": MessageLookupByLibrary.simpleMessage(
       "Choose who to call when the SOS button is pressed.",
     ),

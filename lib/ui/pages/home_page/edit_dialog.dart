@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../constants/edit_mode.dart';
@@ -6,89 +5,83 @@ import '../../../constants/route_names.dart';
 import '../../../generated/l10n.dart';
 import '../../../providers/app_provider.dart';
 import '../../../providers/contact_provider.dart';
-import '../../../ui/theme.dart';
 
+/// Menu to add, remove or reorder favourites and to open settings.
 // ignore: non_constant_identifier_names
 Future EditDialog(BuildContext context, EditMode editMode) {
-  return showCupertinoModalPopup(
+  final s = S.of(context);
+  final isApps = editMode == EditMode.apps;
+
+  return showModalBottomSheet(
     context: context,
-    builder: (context) => CupertinoActionSheet(
-      title: Text(
-        S.of(context).dlgEditTitle,
-        style: TextStyles.dialogTitle.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
-      ),
-      actions: [
-        CupertinoActionSheetAction(
-          onPressed: () => {
-            Navigator.pop(context),
-            Navigator.pushNamed(context, editPageRoute, arguments: editMode),
+    useSafeArea: true,
+    isScrollControlled: true,
+    builder: (sheetContext) {
+      Widget action(IconData icon, String label, VoidCallback onTap) {
+        final scheme = Theme.of(sheetContext).colorScheme;
+        return ListTile(
+          leading: CircleAvatar(
+            radius: 28,
+            backgroundColor: scheme.secondaryContainer,
+            foregroundColor: scheme.onSecondaryContainer,
+            child: Icon(icon, size: 30),
+          ),
+          title: Text(label),
+          onTap: () {
+            Navigator.pop(sheetContext);
+            onTap();
           },
-          child: Padding(
-            padding: const EdgeInsets.all(4.0),
-            child: Text(
-              editMode == EditMode.apps
-                  ? S.of(context).dlgAppsAddRemove
-                  : S.of(context).dlgContactsAddRemove,
-              style: TextStyles.dialogAction,
-            ),
+        );
+      }
+
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Text(
+                  s.dlgEditTitle,
+                  style: Theme.of(sheetContext).textTheme.headlineSmall,
+                ),
+              ),
+              action(
+                Icons.add_circle_outline_rounded,
+                isApps ? s.dlgAppsAddRemove : s.dlgContactsAddRemove,
+                () => Navigator.pushNamed(
+                  context,
+                  editPageRoute,
+                  arguments: editMode,
+                ),
+              ),
+              action(
+                Icons.swap_vert_rounded,
+                isApps ? s.dlgAppsReorder : s.dlgContactsReorder,
+                () => Navigator.pushNamed(
+                  context,
+                  reorderPageRoute,
+                  arguments: editMode,
+                ),
+              ),
+              action(
+                Icons.refresh_rounded,
+                isApps ? s.dlgAppsReload : s.dlgContactsReload,
+                () => isApps
+                    ? context.read<AppProvider>().reloadLists()
+                    : context.read<ContactProvider>().reloadLists(),
+              ),
+              action(
+                Icons.settings_rounded,
+                s.dlgSettings,
+                () => Navigator.pushNamed(context, settingsPageRoute),
+              ),
+            ],
           ),
         ),
-        CupertinoActionSheetAction(
-          onPressed: () => {
-            Navigator.pop(context),
-            Navigator.pushNamed(context, reorderPageRoute, arguments: editMode),
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(4.0),
-            child: Text(
-              editMode == EditMode.apps
-                  ? S.of(context).dlgAppsReorder
-                  : S.of(context).dlgContactsReorder,
-              style: TextStyles.dialogAction,
-            ),
-          ),
-        ),
-        CupertinoActionSheetAction(
-          onPressed: () => {
-            Navigator.pop(context),
-            if (editMode == EditMode.apps)
-              {context.read<AppProvider>().reloadLists()}
-            else
-              {context.read<ContactProvider>().reloadLists()},
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(4.0),
-            child: Text(
-              editMode == EditMode.apps
-                  ? S.of(context).dlgAppsReload
-                  : S.of(context).dlgContactsReload,
-              style: TextStyles.dialogAction,
-            ),
-          ),
-        ),
-        CupertinoActionSheetAction(
-          onPressed: () => {
-            Navigator.pop(context),
-            Navigator.pushNamed(context, settingsPageRoute),
-          },
-          child: Padding(
-            padding: const EdgeInsets.all(4.0),
-            child: Text(
-              S.of(context).dlgSettings,
-              style: TextStyles.dialogAction,
-            ),
-          ),
-        ),
-      ],
-      cancelButton: Padding(
-        padding: const EdgeInsets.all(4.0),
-        child: CupertinoActionSheetAction(
-          onPressed: () => {Navigator.pop(context)},
-          child: Text(S.of(context).dlgCancel),
-        ),
-      ),
-    ),
+      );
+    },
   );
 }

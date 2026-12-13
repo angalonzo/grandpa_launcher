@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 import '../../../models/item.dart';
 import '../../../services/edit_service.dart';
-import '../../../ui/theme.dart';
+import '../home_page/fav_grid_view.dart';
 
 class ReorderWidget extends StatelessWidget {
   final EditService editService;
   final bool showId;
 
-  const ReorderWidget(this.editService, {Key? key, required this.showId})
-      : super(key: key);
+  const ReorderWidget(this.editService, {super.key, required this.showId});
 
   @override
   Widget build(BuildContext context) {
-    final _favItems = editService.sortedItems;
-
-    void reorderItems(int oldIndex, int newIndex) {
-      editService.reorderFavItems(oldIndex, newIndex);
-    }
+    final favItems = editService.sortedItems;
 
     return ReorderableListView(
-      onReorder: reorderItems,
-      padding: const EdgeInsets.all(6),
-      children: _favItems
-          .map((item) => ReorderableCard(
-                item: item,
-                key: Key(item.id),
-              ))
+      onReorderItem: (oldIndex, newIndex) =>
+          // reorderFavItems expects the index before the removal.
+          editService.reorderFavItems(
+            oldIndex,
+            newIndex > oldIndex ? newIndex + 1 : newIndex,
+          ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      children: favItems
+          .map(
+            (item) => ReorderableCard(
+              item: item,
+              isContact: showId,
+              key: Key(item.id),
+            ),
+          )
           .toList(),
     );
   }
@@ -33,29 +36,24 @@ class ReorderWidget extends StatelessWidget {
 
 class ReorderableCard extends StatelessWidget {
   const ReorderableCard({
-    Key? key,
+    super.key,
     required this.item,
-  }) : super(key: key);
+    this.isContact = false,
+  });
 
   final Item item;
+  final bool isContact;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 2),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Card(
         child: ListTile(
-          title: Text(
-            item.name,
-            style: TextStyles.listTitle,
-          ),
-          leading: item.icon?.isNotEmpty ?? false
-              ? Image(
-                  image: MemoryImage(item.icon!),
-                )
-              : const CircleAvatar(),
-          trailing: const Icon(Icons.drag_handle),
+          contentPadding: const EdgeInsets.all(12),
+          title: Text(item.name),
+          leading: ItemIcon(item, size: 56, isContact: isContact),
+          trailing: const Icon(Icons.drag_indicator_rounded, size: 36),
         ),
       ),
     );

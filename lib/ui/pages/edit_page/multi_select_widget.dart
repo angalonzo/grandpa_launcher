@@ -1,55 +1,41 @@
 import 'package:flutter/material.dart';
+import '../../../generated/l10n.dart';
 import '../../../services/edit_service.dart';
-import '../../../ui/theme.dart';
+import '../../common/app_description.dart';
+import '../home_page/fav_grid_view.dart';
 
+/// Big checkbox list to choose favourites.
 class MultiSelectWidget extends StatelessWidget {
   final EditService editService;
   final bool showId;
 
-  const MultiSelectWidget(this.editService, {Key? key, required this.showId})
-      : super(key: key);
+  const MultiSelectWidget(this.editService, {super.key, required this.showId});
 
   @override
   Widget build(BuildContext context) {
-    final _allItems = editService.sortedItems;
+    final allItems = editService.sortedItems;
+    final s = S.of(context);
+    final scheme = Theme.of(context).colorScheme;
 
-    void toggleFav(int position) {
-      editService.toggleFav(position);
-    }
-
-    return ListView.separated(
-      itemCount: _allItems.length,
-      padding: const EdgeInsets.symmetric(vertical: 6),
+    return ListView.builder(
+      itemCount: allItems.length,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       itemBuilder: (context, position) {
-        var item = _allItems[position];
-        var isFav = editService.isFav(position);
+        final item = allItems[position];
+        final isFav = editService.isFav(position);
+        final subtitle = showId ? item.id : describeApp(s, item);
 
-        return CheckboxListTile(
-          key: Key(item.id),
-          title: Text(
-            item.name,
-            style: TextStyles.listTitle,
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: CheckboxListTile(
+            key: Key(item.id),
+            tileColor: isFav ? scheme.secondaryContainer : null,
+            title: Text(item.name),
+            subtitle: subtitle == null ? null : Text(subtitle),
+            secondary: ItemIcon(item, size: 56, isContact: showId),
+            value: isFav,
+            onChanged: (_) => editService.toggleFav(position),
           ),
-          subtitle: showId
-              ? Text(
-                  item.id,
-                  style: TextStyles.listTitle,
-                )
-              : null,
-          secondary: item.icon?.isNotEmpty ?? false
-              ? Image(
-                  image: MemoryImage(item.icon!),
-                )
-              : const CircleAvatar(),
-          value: isFav,
-          onChanged: (isChecked) {
-            toggleFav(position);
-          },
-        );
-      },
-      separatorBuilder: (_, __) {
-        return const Divider(
-          thickness: Values.dividerThickness,
         );
       },
     );

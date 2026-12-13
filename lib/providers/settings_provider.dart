@@ -19,15 +19,18 @@ class SettingsProvider extends ChangeNotifier {
   }
 
   bool _isLoaded = false;
+  bool _isOnboardingDone = false;
   FavLayout _favLayout = FavLayout.list;
   EmergencyContact? _emergencyContact;
 
   bool get isLoaded => _isLoaded;
+  bool get isOnboardingDone => _isOnboardingDone;
   FavLayout get favLayout => _favLayout;
   EmergencyContact? get emergencyContact => _emergencyContact;
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
+    _isOnboardingDone = prefs.getBool(keyOnboardingDone) ?? false;
     _favLayout = prefs.getString(keyFavLayout) == FavLayout.grid.name
         ? FavLayout.grid
         : FavLayout.list;
@@ -60,5 +63,12 @@ class SettingsProvider extends ChangeNotifier {
       await prefs.setString(keyEmergencyNumber, contact.number);
       await prefs.setString(keyEmergencyName, contact.name);
     }
+  }
+
+  Future<void> setOnboardingDone(bool done) async {
+    _isOnboardingDone = done;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(keyOnboardingDone, done);
   }
 }

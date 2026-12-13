@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import '../colors.dart';
-import '../theme.dart';
 
+/// A highlighted card above the favourites, e.g. "Make this the home app".
+/// It can be folded away by tapping its heading.
 class ActionPanel extends StatefulWidget {
-  const ActionPanel({Key? key, required this.heading, required this.body})
-      : super(key: key);
+  const ActionPanel({super.key, required this.heading, required this.body});
 
   final String heading;
   final Widget body;
@@ -18,37 +17,43 @@ class _ActionPanelState extends State<ActionPanel> {
 
   @override
   Widget build(BuildContext context) {
-    return ExpansionPanelList(
-      expansionCallback: (_, __) {
-        setState(() {
-          active = (active == true) ? false : true;
-        });
-      },
-      children: [
-        ExpansionPanel(
-          backgroundColor: Theme.of(context).brightness == Brightness.light
-              ? elderDarkBlueGrey
-              : elderTeal,
-          headerBuilder: (_, __) {
-            return Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Text(
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Card(
+        color: scheme.primaryContainer,
+        child: AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text(
                   widget.heading,
-                  style: TextStyles.listTitle,
+                  style: text.titleLarge?.copyWith(
+                    color: scheme.onPrimaryContainer,
+                  ),
                 ),
+                trailing: Icon(
+                  active
+                      ? Icons.expand_less_rounded
+                      : Icons.expand_more_rounded,
+                  color: scheme.onPrimaryContainer,
+                  size: 32,
+                ),
+                onTap: () => setState(() => active = !active),
               ),
-            );
-          },
-          body: Padding(
-            padding: const EdgeInsets.only(bottom: 8.0),
-            child: widget.body,
+              if (active)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: widget.body,
+                ),
+            ],
           ),
-          canTapOnHeader: true,
-          isExpanded: active,
         ),
-      ],
+      ),
     );
   }
 }
